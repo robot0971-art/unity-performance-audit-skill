@@ -1,6 +1,6 @@
 ---
 name: unity-optimize
-description: Analyze Unity projects and generate broad optimization reports. Use when Codex is asked to review a Unity 2D or 3D project for mobile optimization, fill rate, overdraw, thermal/battery risks, target FPS, GPU cost, sprite atlas, tilemap, 2D physics, URP 2D lighting, LOD recommendations, texture/audio compression, draw call reduction, batching/instancing, occlusion culling, networking, Addressables, shader variants, terrain, URP/HDRP settings, lighting, UI, scripts/CPU, GC allocations, memory, scene architecture, asset import settings, animation, particles/VFX, build size, platform profiles, auto-fix candidates, profiler risks, or to create a Unity optimization report from project assets, scenes, profiler data, or Unity MCP/editor access.
+description: Analyze Unity projects and generate broad optimization reports. Use when Codex is asked to review a Unity 2D or 3D project for mobile optimization, fill rate, overdraw, thermal/battery risks, target FPS, GPU cost, sprite atlas, tilemap, 2D physics, URP 2D lighting, LOD recommendations, texture/audio compression, draw call reduction, batching/instancing, occlusion culling, networking, Addressables, shader variants, terrain, URP/HDRP settings, lighting, UI, scripts/CPU, GC allocations, memory, scene architecture, asset import settings, animation, particles/VFX, build size, platform profiles, auto-fix candidates, profiler risks, Unity MCP enhanced live editor analysis, or to create a Unity optimization report from project assets, scenes, profiler data, or Unity MCP/editor access.
 ---
 
 # Unity Optimize
@@ -14,12 +14,54 @@ description: Analyze Unity projects and generate broad optimization reports. Use
 python scripts/unity_static_scan.py <unity-project-root> --out <report-dir>/unity-static-scan.json
 ```
 
-3. If Unity MCP/editor tools are available, collect live context:
+3. Detect the available evidence mode:
+   - `Static only`: project files and `unity_static_scan.py`.
+   - `Static + Unity MCP`: static scan plus live Unity Editor data.
+   - `Static + Unity MCP + Profiler`: static scan, live editor data, and profiler/frame/memory counters.
+4. If Unity MCP/editor tools are available, run MCP Enhanced Mode:
    - Use scene hierarchy, asset search, rendering stats, camera screenshots, profiler counters, frame timing, memory counters, physics validation, build settings, and scene validation where useful.
    - Prefer read-only operations unless the user explicitly asks to apply optimizations.
-   - Capture the active scene names and any unavailable tool limitations.
-4. Read `references/report-template.md` before writing the final report.
-5. Produce a Markdown report in the workspace unless the user requests another format. Include evidence paths, confidence, expected impact, effort, priority score, and whether each item is an auto-fix candidate or manual investigation.
+   - Capture the active scene names, loaded scenes, target platform, quality level, render pipeline, and any unavailable tool limitations.
+   - Treat Unity MCP live data as stronger evidence than static file inference when they disagree.
+   - Label findings as `MCP confirmed`, `static scan`, `profiler confirmed`, or `needs device validation`.
+5. Read `references/report-template.md` before writing the final report.
+6. Produce a Markdown report in the workspace unless the user requests another format. Include evidence paths, confidence, expected impact, effort, priority score, evidence source, and whether each item is an auto-fix candidate or manual investigation.
+
+## Unity MCP Enhanced Mode
+
+Use Unity MCP when it is installed and connected to an open Unity project. Keep the pass read-only by default.
+
+### Live Scene Audit
+
+Collect loaded scenes, active scene, GameObject count, active/inactive distribution when available, component distribution, renderer counts, collider counts, Rigidbody/Rigidbody2D counts, Canvas/GraphicRaycaster counts, Light/ReflectionProbe counts, Animator/ParticleSystem/VisualEffect counts, Terrain and Tilemap counts, and prefab/scene validation output.
+
+### Live Rendering Stats
+
+Collect rendering stats when available: batches, SetPass calls, draw calls, triangles, vertices, shadow casters, render pipeline, quality level, render scale, and camera context. Use these values to confirm or downgrade static draw-call and GPU-risk findings.
+
+### Live Physics Audit
+
+Use MCP physics tools to inspect physics settings, collision matrix, Rigidbody counts, Collider/MeshCollider counts, Joint counts, query/collision risks, validation results, and fixed timestep concerns. Separate 3D Physics and Physics2D observations when evidence allows it.
+
+### Live UI Audit
+
+Inspect Canvas, GraphicRaycaster, UI Toolkit `UIDocument`, PanelSettings, layout-heavy UI, and screen-space overlay/camera/world-space canvas distribution when available. Screenshot evidence is useful for UI density, overlapping layers, and report context, but do not treat screenshots alone as overdraw proof.
+
+### Live Profiler Snapshot
+
+When profiler tools are available, capture frame timing, CPU/GPU frame time, memory counters, rendering counters, physics counters, and object memory for suspicious assets. If only a single frame is available, label it as a snapshot, not a benchmark.
+
+### Screenshot Evidence
+
+Use Game view or Scene view screenshots for report context, camera framing, UI density, scene complexity, and visual validation. Include screenshot paths in the evidence table when saved. Use camera-specific screenshots only when the missing overlay UI tradeoff is acceptable.
+
+### MCP Safety Rules
+
+- Do not modify GameObjects, components, assets, import settings, scenes, build settings, or packages unless the user explicitly asks for changes.
+- Do not start play mode unless required for the requested analysis and the user has allowed it.
+- Do not apply auto-fix candidates automatically.
+- If MCP tools are unavailable or disconnected, continue with static analysis and report the limitation.
+- If MCP data and static scan data conflict, prefer MCP for the currently open scene and static scan for unopened assets/scenes.
 
 ## Analysis Areas
 

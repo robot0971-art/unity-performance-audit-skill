@@ -7,7 +7,9 @@ Use this structure for reports. Keep recommendations specific and backed by evid
 
 Project: <path or name>
 Date: <date>
-Analysis mode: <static scan / Unity editor / profiler / mixed>
+Analysis mode: <Static only / Static + Unity MCP / Static + Unity MCP + Profiler>
+Unity Editor status: <connected / unavailable / not used>
+Evidence confidence note: <brief limitation summary>
 
 ## Executive Summary
 
@@ -16,6 +18,11 @@ Analysis mode: <static scan / Unity editor / profiler / mixed>
 | LOD | High/Medium/Low | ... |
 | Texture Compression | High/Medium/Low | ... |
 | Draw Calls | High/Medium/Low | ... |
+| Unity MCP Live Scene | High/Medium/Low | ... |
+| Unity MCP Rendering | High/Medium/Low | ... |
+| Unity MCP Physics | High/Medium/Low | ... |
+| Unity MCP UI | High/Medium/Low | ... |
+| Unity MCP Profiler Snapshot | High/Medium/Low | ... |
 | Mobile Optimization | High/Medium/Low | ... |
 | GPU Analysis | High/Medium/Low | ... |
 | Profiler Capture Checklist | High/Medium/Low | ... |
@@ -51,9 +58,14 @@ Analysis mode: <static scan / Unity editor / profiler / mixed>
 ## Evidence Collected
 
 - Static scan: `<path>`
-- Unity editor data: <available/unavailable>
-- Profiler data: <available/unavailable>
+- Unity MCP editor data: <available/unavailable/not used>
+- Profiler data: <available/unavailable/not used>
+- Screenshot evidence: <paths or unavailable>
 - Scenes reviewed: ...
+- Active scene: ...
+- Loaded scenes: ...
+- Target platform / quality level: ...
+- Render pipeline: ...
 
 ## Priority Findings
 
@@ -61,6 +73,7 @@ Analysis mode: <static scan / Unity editor / profiler / mixed>
 
 - Area: <LOD / Texture / Draw Calls / Occlusion / Other>
 - Evidence: `<asset-or-scene-path>`
+- Evidence Source: <Static scan / MCP confirmed / Profiler confirmed / Needs device validation>
 - Impact: <High/Medium/Low>
 - Confidence: <High/Medium/Low>
 - Effort: <Low/Medium/High>
@@ -83,6 +96,62 @@ Analysis mode: <static scan / Unity editor / profiler / mixed>
 
 | Source | Issue | Recommendation | Tradeoff | Confidence |
 | --- | --- | --- | --- | --- |
+
+## Unity MCP Live Scene Audit
+
+| Metric | MCP Evidence | Risk / Interpretation | Recommendation |
+| --- | --- | --- | --- |
+| Loaded Scenes | ... | ... | ... |
+| GameObjects / Components | ... | ... | ... |
+| Renderers / Materials | ... | ... | ... |
+| Colliders / Rigidbodies | ... | ... | ... |
+| Canvas / UI Documents | ... | ... | ... |
+| Lights / Probes | ... | ... | ... |
+
+## Unity MCP Live Rendering Stats
+
+| Metric | Value | Interpretation | Follow-up |
+| --- | --- | --- | --- |
+| Batches / Draw Calls | ... | ... | ... |
+| SetPass Calls | ... | ... | ... |
+| Triangles / Vertices | ... | ... | ... |
+| Shadow Casters | ... | ... | ... |
+| Render Pipeline / Quality | ... | ... | ... |
+
+## Unity MCP Live Physics Audit
+
+| Metric | Value | Risk | Recommendation |
+| --- | --- | --- | --- |
+| Physics Settings | ... | ... | ... |
+| Collision Matrix | ... | ... | ... |
+| Rigidbody / Rigidbody2D | ... | ... | ... |
+| Collider / MeshCollider | ... | ... | ... |
+| Joints / Queries | ... | ... | ... |
+
+## Unity MCP Live UI Audit
+
+| Source | Evidence | Risk | Recommendation |
+| --- | --- | --- | --- |
+| Canvas / GraphicRaycaster | ... | ... | ... |
+| UI Toolkit | ... | ... | ... |
+| Layout / Overlay Density | ... | ... | ... |
+| Screenshot Context | ... | ... | ... |
+
+## Unity MCP Profiler Snapshot
+
+| Counter | Value | Interpretation | Confidence |
+| --- | --- | --- | --- |
+| CPU Frame Time | ... | ... | Snapshot / Benchmark |
+| GPU Frame Time | ... | ... | Snapshot / Benchmark |
+| Memory | ... | ... | Snapshot / Benchmark |
+| Rendering Counters | ... | ... | Snapshot / Benchmark |
+| Physics Counters | ... | ... | Snapshot / Benchmark |
+
+## Screenshot Evidence
+
+| Screenshot | Source | What It Supports | Limitation |
+| --- | --- | --- | --- |
+| `<path>` | Game view / Scene view / Camera | ... | ... |
 
 ## Mobile Optimization
 

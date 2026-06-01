@@ -86,6 +86,32 @@ python scripts\unity_static_scan.py C:\Path\To\MyUnityProject --out C:\Path\To\M
 
 The scanner produces JSON evidence for Codex to use in the final report. It can detect project structure, asset import hints, texture/audio settings, scripting patterns, Addressables, shaders, terrain, networking frameworks, 2D components, UI risks, animation/controller complexity, build-size candidates, platform hints, and auto-fix candidates.
 
+## Unity MCP Enhanced Mode
+
+If Unity MCP is installed and connected to an open Unity project, the skill can combine static scan evidence with live Unity Editor evidence.
+
+Evidence modes:
+
+- `Static only`: project files and `unity_static_scan.py`
+- `Static + Unity MCP`: static scan plus live editor scene/component/build/render data
+- `Static + Unity MCP + Profiler`: static scan, live editor data, and profiler/frame/memory counters
+
+MCP-enhanced reports can include:
+
+- Live Scene Audit: loaded scenes, active scene, GameObject/component distribution
+- Live Rendering Stats: batches, SetPass calls, draw calls, triangles, vertices, shadow casters
+- Live Physics Audit: Rigidbody, Collider, MeshCollider, Joint, collision matrix, validation results
+- Live UI Audit: Canvas, GraphicRaycaster, UI Toolkit documents, layout/overlay risk
+- Live Profiler Snapshot: CPU/GPU frame time, memory counters, rendering counters, physics counters
+- Screenshot Evidence: Game view, Scene view, or camera screenshots for report context
+
+Safety rules:
+
+- MCP usage is read-only by default.
+- The skill should not change assets, scenes, build settings, import settings, or packages unless you explicitly ask it to.
+- Auto-fix candidates are reported, not applied automatically.
+- If Unity MCP is unavailable, the skill still works in static-only mode.
+
 ## Important Limitations
 
 This tool is an audit assistant, not a replacement for profiling on target hardware.
@@ -166,6 +192,32 @@ python scripts\unity_static_scan.py C:\Path\To\MyUnityProject --out C:\Path\To\M
 ```
 
 스캐너는 최종 리포트에 사용할 JSON 근거를 생성합니다. 프로젝트 구조, 에셋 Import 힌트, 텍스처/오디오 설정, 스크립트 패턴, Addressables, Shader, Terrain, Networking Framework, 2D 컴포넌트, UI 위험, Animation/Controller 복잡도, Build Size 후보, Platform 힌트, Auto-Fix 후보를 탐지할 수 있습니다.
+
+## Unity MCP Enhanced Mode
+
+Unity MCP가 설치되어 있고 Unity 프로젝트가 열려 있다면, 이 스킬은 정적 스캔 결과와 Unity Editor의 실시간 정보를 함께 사용해 더 강한 근거의 리포트를 만들 수 있습니다.
+
+Evidence Mode:
+
+- `Static only`: 프로젝트 파일과 `unity_static_scan.py` 기반 분석
+- `Static + Unity MCP`: 정적 스캔 + Unity Editor의 씬/컴포넌트/빌드/렌더링 정보
+- `Static + Unity MCP + Profiler`: 정적 스캔 + Editor 정보 + Profiler/Frame/Memory 카운터
+
+MCP가 있으면 리포트에 다음 항목을 포함할 수 있습니다.
+
+- Live Scene Audit: 로드된 씬, 활성 씬, GameObject/Component 분포
+- Live Rendering Stats: Batches, SetPass Calls, Draw Calls, Triangles, Vertices, Shadow Casters
+- Live Physics Audit: Rigidbody, Collider, MeshCollider, Joint, Collision Matrix, Validation 결과
+- Live UI Audit: Canvas, GraphicRaycaster, UI Toolkit 문서, Layout/Overlay 위험
+- Live Profiler Snapshot: CPU/GPU Frame Time, Memory Counter, Rendering Counter, Physics Counter
+- Screenshot Evidence: Game view, Scene view, Camera Screenshot 기반 리포트 근거
+
+안전 규칙:
+
+- MCP 사용은 기본적으로 읽기 전용입니다.
+- 사용자가 명시적으로 요청하지 않으면 에셋, 씬, 빌드 설정, Import Settings, 패키지를 변경하지 않습니다.
+- Auto-Fix 후보는 리포트에만 표시하고 자동 적용하지 않습니다.
+- Unity MCP가 없어도 Static-only 모드로 동작합니다.
 
 ## 한계
 

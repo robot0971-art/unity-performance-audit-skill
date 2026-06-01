@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Optimize"
+  short_description: "Create Unity optimization reports."
+  default_prompt: "Use $unity-optimize to analyze this Unity project and generate an optimization report."
